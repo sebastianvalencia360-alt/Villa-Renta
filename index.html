@@ -4410,6 +4410,159 @@ body:has(#modal:not([hidden])) #bulk,body:has(#tut:not([hidden])) #bulk{display:
 @media (max-width:480px){#bulk{bottom:calc(env(safe-area-inset-bottom,0px) + 70px);gap:5px}#bulk .bulkb{font-size:13px;padding:8px 10px;gap:4px}#bulk .bulkb b{font-size:16px}}`;document.head.appendChild(css);
   document.getElementById("colAll").addEventListener("click",e=>{e.stopPropagation();collectAll();});document.getElementById("supAll").addEventListener("click",e=>{e.stopPropagation();supplyAll();});
   setInterval(bulkBtns,1000);})();
+/* ==== LOTE 37: Misiones con historia — 8 capítulos con personajes, encargos sin fin y premios exclusivos ==== */
+const MS_AV={
+ rosa:()=>TUT_AV,
+ ramiro:()=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#cfe8b0"/><path d="M8 64c2-13 11-19 24-19s22 6 24 19z" fill="#4f7a3a"/><path d="M24 45h16v6H24z" fill="#a8743f"/><circle cx="32" cy="31" r="13" fill="#d9a079"/><path d="M24 36c3 3 13 3 16 0-1 5-15 5-16 0z" fill="#e6e1d6"/><path d="M25 34c4-2 10-2 14 0" stroke="#e6e1d6" stroke-width="3" fill="none"/><circle cx="27" cy="29" r="1.8" fill="#2b2f36"/><circle cx="37" cy="29" r="1.8" fill="#2b2f36"/><ellipse cx="32" cy="18" rx="22" ry="5" fill="#e8c66a"/><path d="M20 18c0-8 5-11 12-11s12 3 12 11z" fill="#f0d47e"/><path d="M20 16h24" stroke="#b5452f" stroke-width="2.5"/></svg>`,
+ carmen:()=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#ffd9c4"/><path d="M8 64c2-13 11-19 24-19s22 6 24 19z" fill="#c8455a"/><path d="M22 48h20v16H22z" fill="#fff"/><circle cx="32" cy="31" r="13" fill="#e8b993"/><path d="M19 29c0-10 6-14 13-14s13 4 13 14c-2-5-6-8-13-8s-11 3-13 8z" fill="#b9b4ad"/><circle cx="32" cy="13" r="6" fill="#b9b4ad"/><circle cx="27" cy="31" r="1.8" fill="#2b2f36"/><circle cx="37" cy="31" r="1.8" fill="#2b2f36"/><path d="M27 37c3 3 7 3 10 0" stroke="#a5523e" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="23" cy="35" r="2.4" fill="#f1a39a" opacity=".7"/><circle cx="41" cy="35" r="2.4" fill="#f1a39a" opacity=".7"/></svg>`,
+ tomas:()=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#bfe0f5"/><path d="M8 64c2-13 11-19 24-19s22 6 24 19z" fill="#1f3a63"/><circle cx="26" cy="52" r="1.6" fill="#f5c33b"/><circle cx="38" cy="52" r="1.6" fill="#f5c33b"/><circle cx="32" cy="31" r="13" fill="#e2aa82"/><path d="M20 33c1 9 6 13 12 13s11-4 12-13c-3 4-7 5-12 5s-9-1-12-5z" fill="#8a8f98"/><circle cx="27" cy="29" r="1.8" fill="#2b2f36"/><circle cx="37" cy="29" r="1.8" fill="#2b2f36"/><path d="M17 20c2-8 8-11 15-11s13 3 15 11z" fill="#fff"/><path d="M16 20h32v4H16z" fill="#1f3a63"/><path d="M29 13h6v4h-6z" fill="#f5c33b"/></svg>`,
+ javiera:()=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#f7dcc0"/><path d="M8 64c2-13 11-19 24-19s22 6 24 19z" fill="#f08a24"/><path d="M14 54h36" stroke="#e8eef2" stroke-width="3"/><circle cx="32" cy="32" r="13" fill="#c98e68"/><path d="M19 34c-1 8 2 14 5 17M45 34c1 8-2 14-5 17" stroke="#3a2618" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="31" r="1.8" fill="#2b2f36"/><circle cx="37" cy="31" r="1.8" fill="#2b2f36"/><path d="M27 37c3 2 7 2 10 0" stroke="#8a3d2a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M17 25c0-10 7-15 15-15s15 5 15 15z" fill="#f5c33b"/><path d="M15 25h34v3H15z" fill="#d9a21b"/><circle cx="32" cy="18" r="3" fill="#fff6c8"/></svg>`,
+ bermudez:()=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#c9c6d6"/><path d="M8 64c2-13 11-19 24-19s22 6 24 19z" fill="#2b2f36"/><path d="M28 45l4 10 4-10z" fill="#fff"/><path d="M31 47h2l1 9h-4z" fill="#7a2232"/><circle cx="32" cy="31" r="13" fill="#e0b08a"/><path d="M19 27c0-9 6-13 13-13s13 4 13 13c-4-4-8-6-13-6-3 0-7 1-13 6z" fill="#1d1d24"/><path d="M26 29l4-1M38 29l-4-1" stroke="#1d1d24" stroke-width="2"/><circle cx="28" cy="31" r="1.6" fill="#2b2f36"/><circle cx="36" cy="31" r="1.6" fill="#2b2f36"/><path d="M25 37c3-2 5-2 7 0 2-2 4-2 7 0" stroke="#1d1d24" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M29 41h6" stroke="#9a4a3a" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+ hector:()=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#d8e3f5"/><path d="M8 64c2-13 11-19 24-19s22 6 24 19z" fill="#7a5a3a"/><path d="M26 45l6 8 6-8z" fill="#e8e3d8"/><circle cx="32" cy="31" r="13" fill="#e8b993"/><path d="M21 35c0 8 5 12 11 12s11-4 11-12c-3 3-7 4-11 4s-8-1-11-4z" fill="#c9c4bc"/><path d="M19 27c1-9 6-12 13-12s12 3 13 12c-3-5-7-6-13-6s-10 1-13 6z" fill="#c9c4bc"/><circle cx="27" cy="30" r="4.2" fill="none" stroke="#2b2f36" stroke-width="1.8"/><circle cx="37" cy="30" r="4.2" fill="none" stroke="#2b2f36" stroke-width="1.8"/><path d="M31 30h2" stroke="#2b2f36" stroke-width="1.8"/><circle cx="27" cy="30" r="1.4" fill="#2b2f36"/><circle cx="37" cy="30" r="1.4" fill="#2b2f36"/></svg>`};
+const MS_WHO={rosa:"Rosa, alcaldesa interina",ramiro:"Don Ramiro, agricultor",carmen:"Tía Carmen, almacenera",tomas:"Capitán Tomás",javiera:"Ing. Javiera, minera",bermudez:"Alcalde Bermúdez, de Puerto Gris",hector:"Profesor Héctor"};
+const msMayor=()=>(S&&S.mayor)||"alcalde";
+const msHave=(k)=>Object.values(OBJ).filter(o=>o.k===k&&!o.build).length;
+const msCat=(c)=>Object.values(OBJ).filter(o=>CAT[o.k]&&CAT[o.k].cat===c&&!o.build).length;
+const msStars=(n)=>Object.values(OBJ).filter(o=>CAT[o.k]&&(CAT[o.k].cat==="casa"||CAT[o.k].cat==="local")&&(o.s||1)>=n).length;
+/* tareas: s=estadística desde que empieza la misión, h=tener edificios, c=tener de una categoría, f=valor actual */
+const msT=(t,o)=>Object.assign({t},o);
+const MS_CH=[
+ {n:"Llegada a la ciudad",who:"rosa",lv:1,prize:"banca_rosa",ms:[
+  {t:"Primeros arriendos",i:["¡Bienvenido, {m}! Soy Rosa y estuve a cargo mientras llegabas.","Los vecinos ya pagan arriendo: toca las casas que tienen una moneda arriba."],o:"¡Así se hace! Con esas monedas vamos a crecer.",k:[msT("Cobra 3 arriendos",{s:"rent",n:3})],r:{c:300,x:20}},
+  {t:"Comida para todos",i:["Un pueblo sin comida no funciona.","Siembra en una parcela y cosecha cuando esté lista. La mercadería alimenta a los vecinos y abastece los locales."],o:"Mmm, huele a pan fresco. Bien hecho.",k:[msT("Cosecha 3 veces",{s:"harvest",n:3})],r:{c:300,x:20,m:10}},
+  {t:"El primer negocio",i:["Los vecinos quieren salir a comprar.","Abastece un local con mercadería y se llenará de clientes."],o:"¡Ya hay vida en las calles!",k:[msT("Abastece 2 veces un local",{s:"supply",n:2})],r:{c:400,x:25}},
+  {t:"Más vecinos",i:["Llegan familias preguntando por casas.","Construye dos casas nuevas junto a una calle."],o:"Este pueblo ya tiene alcalde de verdad. Te dejo una banca en la plaza con mi nombre, ¡para que te acuerdes de mí!",k:[msT("Construye 2 casas",{s:"build_casa",n:2})],r:{c:500,x:30,m:20}}]},
+ {n:"El campo da de comer",who:"ramiro",lv:5,prize:"granero",ms:[
+  {t:"La tierra manda",i:["Buenas, {m}. Soy Ramiro, trabajo la tierra desde chico.","Con tres parcelas este pueblo no pasa hambre nunca más."],o:"Eso, tierra buena y manos trabajadoras.",k:[msT("Ten 3 parcelas",{h:"parcela",n:3})],r:{c:800,x:40}},
+  {t:"¿Y dónde lo guardamos?",i:["La cosecha se pierde si no hay dónde guardarla.","Construye una Bodega para tener más espacio."],o:"Ahora sí, nada se pierde.",k:[msT("Construye una Bodega",{h:"bodega",n:1})],r:{c:1000,x:40,m:30}},
+  {t:"Madera para crecer",i:["Para construir se necesita madera, y harta.","Un Aserradero nos daría materiales cada pocos minutos."],o:"¡Buen olor a pino recién cortado!",k:[msT("Construye un Aserradero",{h:"aserradero",n:1}),msT("Cosecha 10 veces",{s:"harvest",n:10})],r:{c:1200,x:50}},
+  {t:"Fiesta de la cosecha",i:["¡Hay que celebrar la temporada!","Cosecha harto y junta mercadería en la bodega para la fiesta."],o:"¡Qué fiesta más buena! Te regalo mi granero antiguo, ya no me cabe en el campo.",k:[msT("Cosecha 20 veces",{s:"harvest",n:20}),msT("Junta 150 de mercadería",{f:()=>S.merc,n:150})],r:{c:1500,x:60,m:40}}]},
+ {n:"Un barrio con vida",who:"carmen",lv:10,prize:"carrito_sopaipillas",ms:[
+  {t:"Locales para todos",i:["¡Hola, mijito! Soy la Tía Carmen, del almacén de la esquina.","La gente quiere comprar cerca de su casa. Necesitamos más locales."],o:"¡Así me gusta, un barrio con movimiento!",k:[msT("Ten 4 locales",{c:"local",n:4})],r:{c:2000,x:60}},
+  {t:"Que no falte nada",i:["Un local vacío espanta a la clientela.","Abastece seguido para que siempre haya qué vender."],o:"Las vitrinas llenas dan gusto.",k:[msT("Abastece 10 veces",{s:"supply",n:10})],r:{c:2500,x:70}},
+  {t:"Clientes felices",i:["Cuando hay buenos locales, la gente sale a pasear.","Atiende a muchos clientes en tus locales."],o:"¡No me alcanzan las manos para atender!",k:[msT("Atiende 60 clientes",{s:"customers",n:60})],r:{c:2500,x:70}},
+  {t:"Pueblo contento",i:["Lo más importante es que la gente esté contenta.","Sube la felicidad y que llegue más gente a vivir."],o:"Te ganaste mi carrito de sopaipillas. ¡Con pebre!",k:[msT("Felicidad de 70%",{f:()=>S.happy,n:70}),msT("150 habitantes",{f:()=>popNow(),n:150})],r:{c:3000,x:80,m:60}}]},
+ {n:"Llegan los barcos",who:"tomas",lv:15,prize:"ancla_faro",ms:[
+  {t:"Tierra a la vista",i:["¡Ah del pueblo! Capitán Tomás, a sus órdenes.","Con un Muelle mi barco podría atracar aquí y traer negocios."],o:"¡Buen muelle, firme como roca!",k:[msT("Construye el Muelle",{h:"muelle",n:1})],r:{c:4000,x:80}},
+  {t:"Primer cargamento",i:["Mis barcos traen pedidos de mercadería y materiales.","Completa los pedidos de un barco y te pagarán bien."],o:"¡Carga completa! Así da gusto navegar.",k:[msT("Completa 1 barco",{s:"ship",n:1})],r:{c:5000,x:90}},
+  {t:"Más allá del mar",i:["Desde el agua se ven islas preciosas.","Construye un puente y conecta una isla nueva."],o:"Nuevas tierras para el alcalde. ¡Bien!",k:[msT("Conecta una isla",{f:()=>(S.isl||[]).length,n:1})],r:{c:6000,x:100,m:80}},
+  {t:"Ruta comercial",i:["Si somos constantes, el puerto se hace famoso.","Completa tres barcos más."],o:"Te dejo un ancla con un faro chico, para que nunca te pierdas.",k:[msT("Completa 3 barcos",{s:"ship",n:3})],r:{c:7000,x:110}}]},
+ {n:"La fiebre del cobre",who:"javiera",lv:20,prize:"carro_minero",ms:[
+  {t:"Rumores de cobre",i:["Hola, {m}. Soy Javiera, ingeniera en minas.","Estudié los cerros del norte: hay cobre. Pero primero hay que llegar a la Isla Este."],o:"Perfecto, ya estamos más cerca.",k:[msT("Conecta la Isla Este",{f:()=>isleOpen(ISLES[2])?1:0,n:1})],r:{c:6000,x:100}},
+  {t:"El puente al Cerro",i:["Desde el borde norte de la Isla Este se llega al Cerro Cobrizo.","Construye el puente (desde nivel 22)."],o:"¡Mira esos cerros color cobre!",k:[msT("Conecta el Cerro Cobrizo",{f:()=>isleOpen(ISLES[5])?1:0,n:1})],r:{c:8000,x:120}},
+  {t:"A picar piedra",i:["Ahora la Mina de cobre. Sus camiones llevan el mineral a la fundición."],o:"¡Ya suenan los camiones!",k:[msT("Construye la Mina de cobre",{h:"mina_cobre",n:1})],r:{c:10000,x:130}},
+  {t:"Fuego y metal",i:["El mineral no sirve hasta fundirlo.","Construye una Fundición y produce tu primer cobre."],o:"Cobre brillante. ¡Orgullo de Chile!",k:[msT("Construye la Fundición",{h:"fundicion",n:1}),msT("Produce 20 de cobre",{s:"cobre",n:20})],r:{c:12000,x:140}},
+  {t:"Cobre para el mundo",i:["El mundo necesita cobre y paga bien.","Exporta en el tren o en los barcos del puerto."],o:"Te regalo un carro minero antiguo, para la plaza.",k:[msT("Exporta 10 de cobre",{s:"cuexp",n:10})],r:{c:15000,x:160}}]},
+ {n:"El rival de Puerto Gris",who:"bermudez",lv:25,prize:"trofeo_ciudad",ms:[
+  {t:"Un visitante incómodo",i:["Así que tú eres el famoso {m}. Soy Bermúdez, alcalde de Puerto Gris.","Mi ciudad es la más grande de la región. La tuya... bueno, se ve chiquitita."],o:"Hmm. No está mal... para un pueblo.",k:[msT("Llega a 400 habitantes",{f:()=>popNow(),n:400})],r:{c:9000,x:140}},
+  {t:"Duelo de felicidad",i:["En Puerto Gris la gente es feliz. ¿Y en tu pueblito?"],o:"¿Ochenta por ciento? Pura suerte.",k:[msT("Felicidad de 80%",{f:()=>S.happy,n:80})],r:{c:10000,x:150}},
+  {t:"Ciudad segura",i:["Una ciudad de verdad tiene comisaría, bomberos y salud. ¿O no?"],o:"Bah, eso cualquiera lo construye.",k:[msT("Ten una Comisaría",{h:"comisaria",n:1}),msT("Ten un Cuartel de bomberos",{h:"bomberos",n:1}),msT("Ten un Consultorio",{h:"consultorio",n:1})],r:{c:10000,x:150}},
+  {t:"La gran apuesta",i:["Apuesto a que no ganas 100 mil monedas antes que yo.","Si ganas, te doy mi trofeo. Ja, como si fuera a pasar."],o:"Está bien, está bien... tu ciudad es mejor. ¡Por ahora! Toma el trofeo.",k:[msT("Gana 100.000 monedas",{s:"earned",n:100000})],r:{c:12000,x:170}}]},
+ {n:"Ciudad de estrellas",who:"hector",lv:30,prize:"reloj_cobre",ms:[
+  {t:"Educar es crecer",i:["Buenas tardes, {m}. Soy el profesor Héctor.","Una ciudad que estudia, progresa. Necesitamos Escuela y Universidad."],o:"Excelente. Ya huele a cuaderno nuevo.",k:[msT("Ten una Escuela",{h:"escuela",n:1}),msT("Ten una Universidad",{h:"universidad",n:1})],r:{c:15000,x:180}},
+  {t:"Vecinos preparados",i:["Los vecinos capacitados rinden más en sus trabajos.","Inscribe aprendices en los cursos y que se titulen."],o:"¡Felicitaciones a los nuevos titulados!",k:[msT("Titula a 5 vecinos",{s:"titulados",n:5})],r:{c:15000,x:180}},
+  {t:"Ciudad de estrellas",i:["Los mejores edificios merecen más estrellas.","Usa cobre para subir tres edificios a ★4."],o:"Brillan como estrellas de verdad.",k:[msT("3 edificios con ★4",{f:()=>msStars(4),n:3})],r:{c:20000,x:200}},
+  {t:"Pasión de multitudes",i:["El deporte también educa.","Construye un Estadio y juega tres partidos."],o:"Te dejo un reloj de cobre para la plaza: la puntualidad también se enseña.",k:[msT("Ten un Estadio",{h:"estadio",n:1}),msT("Juega 3 partidos",{s:"partidos",n:3})],r:{c:20000,x:220}}]},
+ {n:"La gran capital",who:"rosa",lv:40,prize:"arco_capital",ms:[
+  {t:"Gobierno de capital",i:["¡{m}! Volví a ver cómo estaba todo... ¡y mira esta ciudad!","Una capital necesita una Municipalidad grande."],o:"Ese edificio ya parece palacio.",k:[msT("Municipalidad nivel 9",{f:()=>S.muni,n:9})],r:{c:30000,x:250}},
+  {t:"Corona de cobre",i:["Toda capital tiene un monumento que la identifica.","Construye la Cúpula de cobre."],o:"Se ve desde lejos. ¡Preciosa!",k:[msT("Construye la Cúpula de cobre",{h:"cupula_cobre",n:1})],r:{c:40000,x:280}},
+  {t:"Población capital",i:["Que todos quieran venir a vivir aquí."],o:"Mil doscientos vecinos. ¡Increíble!",k:[msT("Llega a 1.200 habitantes",{f:()=>popNow(),n:1200})],r:{c:40000,x:300}},
+  {t:"El cielo es el límite",i:["La última obra: la Torre de lujo, la más alta de todas (nivel 46)."],o:"Ya me puedo jubilar tranquila. Este arco es para la capital que construiste. ¡Gracias, {m}!",k:[msT("Construye una Torre de lujo",{h:"torre_lujo",n:1})],r:{c:50000,x:350}}]}];
+/* encargos sin fin (cuando no hay capítulo disponible o ya terminaste la historia) */
+const MS_ENC=[
+ {w:"rosa",t:"Arriendos al día",i:"Hay casas esperando que cobres, {m}.",k:l=>msT(`Cobra ${10+Math.round(l/3)} arriendos`,{s:"rent",n:10+Math.round(l/3)})},
+ {w:"ramiro",t:"Buena temporada",i:"La tierra está generosa este año. ¡A cosechar!",k:l=>msT(`Cosecha ${6+Math.round(l/4)} veces`,{s:"harvest",n:6+Math.round(l/4)})},
+ {w:"carmen",t:"Vitrinas llenas",i:"Mijito, se me están vaciando los locales.",k:l=>msT(`Abastece ${4+Math.round(l/6)} veces`,{s:"supply",n:4+Math.round(l/6)})},
+ {w:"carmen",t:"Día de ofertas",i:"¡Hoy hay ofertas! Que vengan los clientes.",k:l=>msT(`Atiende ${30+l*2} clientes`,{s:"customers",n:30+l*2})},
+ {w:"tomas",t:"Barco a la vista",i:"Viene un barco con pedidos. ¿Lo atendemos?",ok:()=>hasK("muelle"),k:()=>msT("Completa 1 barco",{s:"ship",n:1})},
+ {w:"javiera",t:"Pedido de cobre",i:"Me llamaron de afuera: necesitan cobre urgente.",ok:()=>hasK("fundicion"),k:l=>msT(`Exporta ${10+Math.round(l/5)} de cobre`,{s:"cuexp",n:10+Math.round(l/5)})},
+ {w:"hector",t:"Nuevos titulados",i:"Hay vecinos con ganas de estudiar.",ok:()=>hasK("escuela"),k:()=>msT("Titula a 2 vecinos",{s:"titulados",n:2})},
+ {w:"bermudez",t:"Otra apuesta",i:"Te reto de nuevo, {m}. Esta vez gano yo.",k:l=>msT(`Gana ${fmt(3000*l)} monedas`,{s:"earned",n:3000*l})},
+ {w:"rosa",t:"La ciudad crece",i:"Siempre hay espacio para algo nuevo.",k:()=>msT("Construye 2 edificios",{s:"built",n:2})}];
+/* estado */
+function msChFor(l){let c=0;for(let i=0;i<MS_CH.length;i++)if(MS_CH[i].lv<=l)c=i;return c;}
+function msInit(){if(S.ms)return;const c=msChFor(S.lvl||1);S.ms={ch:c,i:0,enc:null,base:null,seen:false,done:[]};for(let i=0;i<c;i++)S.ms.done.push(i);msStart();}
+function msStory(){const m=S.ms;if(!m||m.ch>=MS_CH.length)return null;const C=MS_CH[m.ch];if(S.lvl<C.lv||m.i>=C.ms.length)return null;return {C,M:C.ms[m.i]};}
+function msCur(){const st=msStory();if(st)return {story:true,who:st.C.who,ch:S.ms.ch,t:st.M.t,i:st.M.i,o:st.M.o,k:st.M.k,r:st.M.r,last:S.ms.i===st.C.ms.length-1,C:st.C};
+  const e=S.ms.enc;if(!e)return null;const E=MS_ENC[e.idx];return {story:false,who:E.w,t:E.t,i:[E.i],o:"¡Gracias, {m}! Siempre se puede contar contigo.",k:[E.k(e.l)],r:{c:e.c,x:e.x}};}
+function msStart(){const m=S.ms;m.base={};m.seen=false;if(!msStory()){const ok=MS_ENC.map((E,i)=>[E,i]).filter(([E])=>!E.ok||E.ok());const n=(m.encN=(m.encN||0)+1);const [E,idx]=ok[(n*7+(S.lvl||1))%ok.length];const l=S.lvl||1;
+    m.enc={idx,l,c:Math.round((300+90*l)/10)*10,x:15+l};}else m.enc=null;
+  m.key=null;msSync();}
+function msKey(c){return c.story?`s${S.ms.ch}.${S.ms.i}`:`e${S.ms.encN||0}`;}
+function msSync(){const c=msCur();if(!c)return null;const k=msKey(c);if(S.ms.key!==k){S.ms.key=k;S.ms.base={};for(const t of c.k)if(t.s)S.ms.base[t.s]=S.stats[t.s]||0;S.ms.seen=false;save();}return c;}
+function msTaskVal(t){if(t.s)return Math.max(0,(S.stats[t.s]||0)-((S.ms.base&&S.ms.base[t.s])||0));if(t.h)return msHave(t.h);if(t.c)return msCat(t.c);if(t.f){try{return +t.f()||0;}catch(e){return 0;}}return 0;}
+const msTaskOk=t=>msTaskVal(t)>=t.n,msTxt=s=>String(s).replace(/\{m\}/g,escA2(msMayor()));
+function escA2(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function msRwd(r){return `${r.c?`<span>${ICON("coin")}${fmt(r.c)}</span>`:""}${r.m?`<span>${ICON("logs")}${r.m}</span>`:""}${r.x?`<span>⭐ ${r.x} XP</span>`:""}`;}
+/* tarjeta en pantalla */
+function msCard(){const el=document.getElementById("msCard");if(!el)return;const on=typeof S!=="undefined"&&S&&$("#loading").hidden&&!(typeof VISIT!=="undefined"&&VISIT)&&!(S.tut&&S.tut.on);if(!on){el.hidden=true;return;}
+  try{msInit();}catch(e){}let c=msSync();if(!c){msStart();c=msSync();}if(!c){el.hidden=true;return;}el.hidden=false;const ok=c.k.every(msTaskOk),t=c.k.find(x=>!msTaskOk(x))||c.k[c.k.length-1],v=Math.min(t.n,msTaskVal(t));
+  const sub=c.story?`📜 Cap. ${c.ch+1} · ${MS_WHO[c.who].split(",")[0]}`:`📋 Encargo · ${MS_WHO[c.who].split(",")[0]}`;
+  const h=`<span class="msav">${MS_AV[c.who]()}</span><span class="mstx"><small>${sub}</small><b>${c.t}</b>${ok?`<em class="go">¡Listo! Toca para reclamar</em>`:`<em>${t.t} · ${fmt(v)}/${fmt(t.n)}</em><span class="msp"><i style="width:${Math.round(v/t.n*100)}%"></i></span>`}</span>`;
+  if(el._h!==h){el._h=h;el.innerHTML=h;}el.classList.toggle("ready",ok);
+  if(!S.ms.seen&&$("#modal").hidden){S.ms.seen=true;save();setTimeout(()=>{if($("#modal").hidden)openMs();},1200);}}
+/* diálogo */
+function openMs(){modalFn=openMs;const c=msSync();if(!c){closeModal();return;}const ok=c.k.every(msTaskOk);const who=MS_WHO[c.who];
+  const lines=(ok?[c.o]:c.i).map(x=>`<p>${msTxt(x)}</p>`).join("");
+  const tasks=c.k.map(t=>{const v=Math.min(t.n,msTaskVal(t)),d=v>=t.n;return `<div class="mst ${d?"ok":""}"><span>${d?"✅":"⬜"}</span><b>${t.t}</b><small>${fmt(v)}/${fmt(t.n)}</small></div>`;}).join("");
+  const chap=c.story?`<div class="msch">📜 Capítulo ${c.ch+1}: ${c.C.n}${c.last?` · al terminarlo ganas <b>${CAT[c.C.prize].name}</b> y 1 ${ICON("gem")}`:""}</div>`:`<div class="msch">📋 Encargo${msStory()===null&&S.ms.ch<MS_CH.length?` · el capítulo ${S.ms.ch+1} empieza en nivel ${MS_CH[S.ms.ch].lv}`:S.ms.ch>=MS_CH.length?" · ¡terminaste la historia!":""}</div>`;
+  openModal(`<button class="x" data-act="close" aria-label="Cerrar">×</button><div class="msd"><div class="msav big">${MS_AV[c.who]()}</div><div class="msb"><small>${who}</small><h3>${c.t}</h3>${lines}</div></div>${chap}<div class="mstl">${tasks}</div><div class="msr"><span>Premio:</span>${msRwd(c.r)}</div>
+    <div class="row">${ok?`<button class="btn go" data-act="msClaim">¡Reclamar premio!</button>`:`<button class="btn gold" data-act="msOk">¡Manos a la obra!</button>`}</div>`);}
+function msClaim(){const c=msCur();if(!c||!c.k.every(msTaskOk))return;const r=c.r;S.coins+=r.c||0;S.mat+=r.m||0;addXP(r.x||0);stat("misionesHistoria");
+  let extra="";if(c.story){const m=S.ms;if(c.last){const p=c.C.prize;S.inv[p]=(S.inv[p]||0)+1;S.gems+=1;m.done.push(m.ch);m.ch++;m.i=0;extra=` Ganaste la ${CAT[p].name} (Construir → Especiales) y 1 diamante.`;news("vida",`${msMayor()} completó el capítulo «${c.C.n}».`,4);}else m.i++;}
+  bonus(c.story&&c.last?"¡Capítulo completo!":"¡Misión cumplida!");if(extra)toast("📜"+extra,6000);msStart();hud();checkQuests();save();closeModal();setTimeout(()=>{S.ms.seen=true;openMs();},700);}
+document.addEventListener("click",e=>{const b=e.target.closest('#msCard,[data-act="msClaim"],[data-act="msOk"]');if(!b)return;e.stopPropagation();if(b.id==="msCard")openMs();else if(b.dataset.act==="msClaim")msClaim();else closeModal();},true);
+/* premios exclusivos de capítulo */
+def("especial",[
+ {id:"banca_rosa",name:"Banca de Rosa",w:1,special:true,rwd:true,b:6,r:3},{id:"granero",name:"Granero antiguo",w:2,special:true,rwd:true,b:8,r:3},
+ {id:"carrito_sopaipillas",name:"Carrito de sopaipillas",w:1,special:true,rwd:true,b:8,r:3},{id:"ancla_faro",name:"Ancla y faro",w:1,special:true,rwd:true,b:9,r:3},
+ {id:"carro_minero",name:"Carro minero",w:1,special:true,rwd:true,b:10,r:3},{id:"trofeo_ciudad",name:"Trofeo «Mejor ciudad»",w:1,special:true,rwd:true,b:10,r:4},
+ {id:"reloj_cobre",name:"Reloj de cobre",w:1,special:true,rwd:true,b:11,r:4},{id:"arco_capital",name:"Arco de la capital",w:2,special:true,rwd:true,b:14,r:5}]);
+const MSM={w:(c)=>mat("msW_"+c,{color:c,roughness:.8}),m:(c)=>mat("msM_"+c,{color:c,metalness:.7,roughness:.3})};
+const msPave=(g,w)=>{const p=new THREE.Mesh(new THREE.BoxGeometry(w-.06,.03,w-.06),mat("plazaPave",{color:"#e2dccf",roughness:.9}));p.position.y=.015;p.receiveShadow=true;g.add(p);};
+DECO.banca_rosa=g=>{msPave(g,1);const W=MSM.w("#a8743f"),D=MSM.w("#2f3238");bx(g,.62,.04,.2,W,0,.18,0);bx(g,.62,.18,.04,W,0,.24,-.09);for(const x of [-.27,.27]){bx(g,.04,.2,.2,D,x,0,0);}
+  const sg=signMesh("ROSA","#f3efe6","#c8455a",.22,.06);sg.position.set(0,.36,-.11);g.add(sg);putH(g,"n_Flower_3_Group",-.36,.3,0,.1);putH(g,"n_Flower_3_Group",.36,.3,0,.1);cy(g,.012,.012,.6,D,.4,0,-.3,6);lampGlow(g,.4,.62,-.3,.4,0);};
+DECO.granero=g=>{const R=MSM.w("#b5452f"),Wt=MSM.w("#f3efe6"),Rf=MSM.w("#5a3a22");bx(g,1.2,.6,.9,R,0,0,-.2);
+  const roof=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,1.24,4,1,false,Math.PI/4),Rf);roof.rotation.z=Math.PI/2;roof.scale.set(1,1,.92);roof.position.set(0,.6,-.2);g.add(roof);
+  bx(g,.36,.42,.02,Wt,0,0,.26);bx(g,.36,.03,.03,Wt,0,.2,.27);for(let i=0;i<4;i++)cy(g,.1,.1,.14,MSM.w("#e8c66a"),-.45+i*.3,0,.55,10);cy(g,.12,.14,.9,MSM.w("#9aa3ad"),.72,0,-.4,14);const dm=new THREE.Mesh(new THREE.SphereGeometry(.12,14,8,0,Math.PI*2,0,Math.PI/2),MSM.m("#c9ced4"));dm.position.set(.72,.9,-.4);g.add(dm);};
+DECO.carrito_sopaipillas=g=>{msPave(g,1);const R=MSM.w("#d6453a"),Y=MSM.w("#f5c33b"),D=MSM.w("#2f3238");bx(g,.5,.28,.3,R,0,.12,0);for(const x of [-.2,.2]){const w=cy(g,.08,.08,.04,D,x,.08,.17,14);w.rotation.x=Math.PI/2;}
+  cy(g,.012,.012,.4,D,-.22,.4,0,6);cy(g,.012,.012,.4,D,.22,.4,0,6);const um=new THREE.Mesh(new THREE.ConeGeometry(.42,.16,10),Y);um.position.y=.88;g.add(um);
+  const sg=signMesh("SOPAIPILLAS","#f5c33b","#8a2a1e",.46,.08);sg.position.set(0,.3,.155);g.add(sg);for(let i=0;i<3;i++)cy(g,.04,.04,.015,MSM.w("#e0a04a"),-.1+i*.1,.4,0,10);};
+DECO.ancla_faro=g=>{msPave(g,1);const B=MSM.m("#3b3f46"),Wt=MSM.w("#f3efe6"),R=MSM.w("#c9362b");cy(g,.05,.05,.5,B,-.18,.03,.1,10);bx(g,.36,.05,.05,B,-.18,.42,.1);const ar=new THREE.Mesh(new THREE.TorusGeometry(.17,.035,8,20,Math.PI),B);ar.rotation.z=Math.PI;ar.position.set(-.18,.2,.1);g.add(ar);
+  cy(g,.1,.14,.7,Wt,.22,.03,-.18,14);for(const y of [.18,.46])cy(g,.135,.135,.1,R,.22,y,-.18,14);cy(g,.08,.08,.1,MSM.w("#ffe9a8"),.22,.73,-.18,12);const tp=new THREE.Mesh(new THREE.ConeGeometry(.11,.12,12),R);tp.position.set(.22,.89,-.18);g.add(tp);lampGlow(g,.22,.78,-.18,.6,0);};
+DECO.carro_minero=g=>{msPave(g,1);const B=MSM.m("#5a5f66"),C=mat("cuBright",{}),D=MSM.w("#2f3238");for(const z of [-.12,.12])bx(g,.9,.03,.04,MSM.m("#8a8f98"),0,.03,z);for(let i=0;i<5;i++)bx(g,.06,.02,.36,MSM.w("#7a5a3a"),-.4+i*.2,.02,0);
+  bx(g,.44,.24,.3,B,0,.12,0);const ore=new THREE.Mesh(new THREE.ConeGeometry(.2,.14,7),mat("cuOreP",{color:"#9a7a5e",roughness:1,flatShading:true}));ore.position.y=.43;g.add(ore);for(let i=0;i<4;i++){const n=new THREE.Mesh(new THREE.IcosahedronGeometry(.045,0),C);n.position.set(-.1+i*.07,.43+(i%2)*.04,.05-(i%3)*.04);g.add(n);}
+  for(const x of [-.14,.14])for(const z of [-.12,.12]){const w=cy(g,.06,.06,.03,D,x,.06,z,12);w.rotation.x=Math.PI/2;}};
+DECO.trofeo_ciudad=g=>{msPave(g,1);const P=mat("stoneped",{map:stoneTex("#d6d0c4")}),G=mat("starGold",{color:"#ffd34d",metalness:.4,roughness:.3,emissive:"#b07a00",emissiveIntensity:.45});bx(g,.46,.3,.46,P,0,0,0);
+  cy(g,.05,.12,.08,G,0,.3,0,16);cy(g,.025,.025,.14,G,0,.38,0,10);const cup=new THREE.Mesh(new THREE.CylinderGeometry(.17,.07,.24,20,1,true),G);cup.material.side=THREE.DoubleSide;cup.position.y=.64;g.add(cup);
+  for(const s of [-1,1]){const h=new THREE.Mesh(new THREE.TorusGeometry(.07,.016,6,14,Math.PI),G);h.rotation.z=s*Math.PI/2;h.position.set(s*.18,.66,0);g.add(h);}const sg=signMesh("MEJOR CIUDAD","#d6d0c4","#5a4632",.4,.07);sg.position.set(0,.18,.232);g.add(sg);lampGlow(g,0,.7,0,.5,0);};
+DECO.reloj_cobre=g=>{msPave(g,1);const C=mat("cuBright",{}),P=mat("cuPatina",{color:"#4fa38c",metalness:.35,roughness:.55});cy(g,.07,.09,1.0,C,0,.03,0,14);const bxx=bx(g,.34,.34,.12,C,0,1.0,0);
+  for(const z of [.065,-.065]){const f=new THREE.Mesh(new THREE.CircleGeometry(.13,24),mat("msClock",{color:"#fbf6e8",emissive:"#fff3c0",emissiveIntensity:.25}));f.position.set(0,1.17,z);if(z<0)f.rotation.y=Math.PI;g.add(f);
+    for(const [a,l] of [[0,.09],[1.9,.06]]){const hnd=new THREE.Mesh(new THREE.BoxGeometry(.012,l,.005),MSM.w("#2f3238"));hnd.position.set(Math.sin(a)*l/2,1.17+Math.cos(a)*l/2,z+(z>0?.004:-.004));hnd.rotation.z=-a;g.add(hnd);}}
+  const tp=new THREE.Mesh(new THREE.ConeGeometry(.2,.16,4),P);tp.rotation.y=Math.PI/4;tp.position.y=1.42;g.add(tp);lampGlow(g,0,1.17,.08,.45,0);};
+DECO.arco_capital=g=>{const P=mat("stoneped",{map:stoneTex("#e6dfd0")}),G=mat("starGold",{color:"#ffd34d",metalness:.4,roughness:.3,emissive:"#b07a00",emissiveIntensity:.45});bx(g,1.9,.04,1.0,mat("plazaPave",{color:"#e2dccf",roughness:.9}),0,0,0);
+  for(const x of [-.66,.66])bx(g,.46,1.3,.6,P,x,.04,0);bx(g,1.8,.36,.64,P,0,1.34,0);bx(g,1.9,.06,.7,P,0,1.7,0);const ar=new THREE.Mesh(new THREE.TorusGeometry(.43,.06,8,24,Math.PI),P);ar.position.set(0,.9,.0);ar.scale.set(1,1,5);g.add(ar);
+  const sg=signMesh("CIUDAD CAPITAL","#e6dfd0","#7a5a12",1.0,.13);sg.position.set(0,1.52,.325);g.add(sg);const st=new THREE.Mesh(starGeo(),G);st.scale.setScalar(1.6);st.position.set(0,1.95,0);g.add(st);lampGlow(g,0,1.95,0,.8,0);
+  for(const x of [-.66,.66])putH(g,"n_Flower_3_Group",x,.42,0,.09);};
+/* estilos */
+(function(){document.body.insertAdjacentHTML("beforeend",`<button id="msCard" class="toy" hidden aria-label="Misión principal"></button>`);const css=document.createElement("style");css.textContent=`
+#msCard{position:fixed;right:12px;top:178px;z-index:6;width:236px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;padding:7px 9px 7px 7px;border-radius:16px;border:3px solid var(--ink,#1d2944);background:#fffdf6;box-shadow:0 4px 0 var(--ink,#1d2944);text-align:left;cursor:pointer;font:inherit;color:var(--ink,#1d2944)}
+#msCard .msav{width:48px;height:48px;border-radius:12px;overflow:hidden;border:2px solid var(--ink,#1d2944)}#msCard .msav svg{width:100%;height:100%;display:block}
+#msCard .mstx{display:grid;gap:2px;min-width:0}#msCard small{font-size:11px;font-weight:700;color:#7a5a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#msCard b{font-size:14px;line-height:1.15}
+#msCard em{font-style:normal;font-size:12px;color:#445;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#msCard em.go{color:#1f8a3a;font-weight:800}
+#msCard .msp{display:block;height:6px;border-radius:4px;background:#e3e7ee;overflow:hidden}#msCard .msp i{display:block;height:100%;background:#3fae5a;border-radius:4px}
+#msCard.ready{background:#eaffdf;animation:msPulse 1.4s ease-in-out infinite}@keyframes msPulse{50%{transform:scale(1.04)}}
+body:has(#modal:not([hidden])) #msCard{display:none}
+.msd{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;margin:4px 34px 8px 0}.msav.big{width:84px;height:84px;border-radius:16px;overflow:hidden;border:3px solid var(--ink,#1d2944)}.msav.big svg{width:100%;height:100%;display:block}
+.msb small{font-weight:700;color:#7a5a12}.msb h3{margin:2px 0 6px;font-size:20px}.msb p{margin:0 0 6px;line-height:1.4}
+.msch{font-size:13px;padding:6px 10px;border-radius:10px;background:#fff4d6;margin-bottom:8px}.msch svg{width:14px;height:14px;vertical-align:-2px}
+.mstl{display:grid;gap:6px;margin-bottom:8px}.mst{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;border:2px solid #e3e7ee}.mst.ok{border-color:#9bd3a8;background:#effbef}.mst small{font-weight:700}
+.msr{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-weight:700;margin-bottom:10px}.msr span{display:inline-flex;align-items:center;gap:4px}.msr svg{width:18px;height:18px}
+@media (max-width:700px){#msCard{top:200px}}
+@media (max-width:480px){#msCard{right:8px;top:192px;width:178px;grid-template-columns:40px minmax(0,1fr);padding:6px 7px 6px 6px;gap:6px}#msCard .msav{width:40px;height:40px}#msCard b{font-size:12.5px}#msCard small,#msCard em{font-size:10.5px}
+ .msd{grid-template-columns:64px minmax(0,1fr)}.msav.big{width:64px;height:64px}.msb h3{font-size:17px}}`;document.head.appendChild(css);setInterval(msCard,1500);})();
+
+
 
 
 
